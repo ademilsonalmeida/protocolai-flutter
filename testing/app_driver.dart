@@ -10,9 +10,12 @@ class AppDriver {
 
   Future<void> tap(String text) => tapOn(find.text(text).last);
 
+  /// Um aviso flutuante pode cobrir o alvo por alguns segundos. Espera ele sair,
+  /// como uma pessoa faria.
   Future<void> tapOn(Finder finder) async {
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
+    await waitFor(finder.hitTestable());
     await tester.tap(finder);
     await tester.pumpAndSettle();
   }

@@ -35,6 +35,11 @@ void main() {
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        // A 1 pixel por ponto, a borda suavizada das letras pode pesar mais que
+        // a cor do texto. Ampliar tudo por igual mede a cor de verdade.
+        tester.view.physicalSize = _narrowDevice * 3;
+        tester.platformDispatcher.textScaleFactorTestValue = 3;
+        await tester.pumpAndSettle();
         await expectLater(tester, meetsGuideline(textContrastGuideline));
         semantics.dispose();
       });
@@ -56,6 +61,8 @@ void main() {
   }
 }
 
+const _narrowDevice = Size(360, 740);
+
 void _useNarrowDevice(
   WidgetTester tester,
   Brightness brightness, {
@@ -63,7 +70,7 @@ void _useNarrowDevice(
 }) {
   tester.view
     ..devicePixelRatio = 1
-    ..physicalSize = const Size(360, 740);
+    ..physicalSize = _narrowDevice;
   tester.platformDispatcher
     ..platformBrightnessTestValue = brightness
     ..textScaleFactorTestValue = textScale;
