@@ -2,6 +2,14 @@
 
 Aplicativo Android e iOS para o consumidor brasileiro registrar atendimentos na hora, mesmo sem internet, e ser avisado dos prazos do decreto do SAC. Consome a [Protocolaí API](../../../protocolai-api).
 
+<p align="center">
+  <img src="docs/images/demo.gif" width="270" alt="Em modo avião, a pessoa registra uma reclamação e ela fica aguardando envio. A conexão volta, a reclamação é enviada e os prazos aparecem. No fim, o dossiê em PDF é compartilhado." />
+  <img src="docs/images/reclamacao.webp" width="270" alt="Prazos de uma reclamação: um vencido e os demais em andamento, cada um com uma régua e a base legal." />
+  <img src="docs/images/prazos-escuro.webp" width="270" alt="Agenda de prazos no tema escuro." />
+</p>
+
+O registro da animação foi feito em modo avião e enviado quando a conexão voltou. As telas são do emulador Android e usam dados fictícios.
+
 ## O que faz
 
 - **Registro sem conexão** de reclamações e contatos, enviado sozinho quando a internet volta.
