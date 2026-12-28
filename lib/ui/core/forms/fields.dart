@@ -3,6 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/brasilia_time.dart';
 import '../app_theme.dart';
 
+/// O motivo da recusa é reavaliado durante a correção. Quem ainda não errou
+/// digita sem interrupção.
+const _revalidation = AutovalidateMode.onUserInteractionIfError;
+
 /// Texto obrigatório com o mesmo limite da API.
 FormFieldValidator<String> requiredText(int max, String message) =>
     (text) => (text ?? '').trim().isEmpty ? message : _tooLong(text, max);
@@ -43,6 +47,7 @@ class AppTextField extends StatelessWidget {
   Widget build(BuildContext context) => TextFormField(
     controller: controller,
     validator: validator,
+    autovalidateMode: _revalidation,
     forceErrorText: serverError,
     keyboardType: isMultiline ? TextInputType.multiline : keyboardType,
     textInputAction: isMultiline ? null : TextInputAction.next,
@@ -88,6 +93,7 @@ class _PasswordFieldState extends State<PasswordField> {
   Widget build(BuildContext context) => TextFormField(
     controller: widget.controller,
     validator: widget.validator,
+    autovalidateMode: _revalidation,
     forceErrorText: widget.serverError,
     obscureText: !_isVisible,
     enableSuggestions: false,
@@ -137,6 +143,7 @@ class ChoiceField<T extends Object> extends StatelessWidget {
     itemHeight: null,
     forceErrorText: serverError,
     validator: (value) => value == null ? missingMessage : null,
+    autovalidateMode: _revalidation,
     onChanged: onChanged,
     style: context.texts.bodyLarge,
     // Fechado, o campo tem uma linha só. O leitor de tela lê o texto inteiro.
@@ -168,6 +175,7 @@ class DateTimeField extends FormField<DateTime> {
     String hint = 'Horário de Brasília.',
   }) : super(
          forceErrorText: serverError,
+         autovalidateMode: _revalidation,
          validator: (value) => switch (value) {
            null => 'Informe data e hora.',
            final value when value.isAfter(now()) =>

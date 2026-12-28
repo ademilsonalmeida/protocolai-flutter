@@ -30,6 +30,25 @@ void main() {
       expect(app.location, Routes.deadlines);
     });
 
+    testWidgets('o erro acompanha a correção e só some quando resolvido', (
+      tester,
+    ) async {
+      final app = TestApp(tester);
+      await app.open(Routes.registration, isSignedIn: false);
+      final tooShort = find.text('Use pelo menos 10 caracteres.');
+
+      await app.fill('Senha', 'curta');
+      expect(tooShort, findsNothing);
+
+      await app.tapOn(find.widgetWithText(FilledButton, 'Criar conta'));
+      await app.fill('Senha', '123456789');
+      expect(tooShort, findsOneWidget);
+
+      await app.fill('Senha', '1234567890');
+      expect(tooShort, findsNothing);
+      expect(find.text('Informe seu nome.'), findsOneWidget);
+    });
+
     testWidgets('senha recusada é apagada e o e-mail permanece', (
       tester,
     ) async {
