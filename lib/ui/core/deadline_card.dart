@@ -38,23 +38,48 @@ class DeadlineCard extends StatelessWidget {
   Widget build(BuildContext context) => Sheet(
     onTap: onTap,
     children: [
-      Text(deadlineLabel(deadline.kind), style: context.texts.titleMedium),
-      const SizedBox(height: 6),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: StatusTag(deadlineStatusLabel(deadline), tone: _tone),
+      SheetHeader(
+        leading: IconTile(deadlineIcon(deadline.kind)),
+        children: [
+          Text(deadlineLabel(deadline.kind), style: context.texts.titleMedium),
+          if (subject case final subject?) Text(subject),
+          const SizedBox(height: 8),
+          StatusTag(deadlineStatusLabel(deadline), tone: _tone),
+        ],
       ),
-      if (subject != null) ...[const SizedBox(height: 8), Text(subject!)],
       if (deadline.status.isPending) ...[
-        const SizedBox(height: 8),
-        Text(describeDue(deadline, now)),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         DeadlineRuler(deadline: deadline, now: now),
       ],
-      const SizedBox(height: 10),
+      const SheetDivider(),
+      if (deadline.status.isPending) ...[
+        _DueLine(describeDue(deadline, now)),
+        const SizedBox(height: 4),
+      ],
       Text(
         deadline.legalBasis,
         style: context.texts.bodySmall?.copyWith(color: context.colors.muted),
+      ),
+    ],
+  );
+}
+
+class _DueLine extends StatelessWidget {
+  const _DueLine(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: 8,
+    children: [
+      Icon(Icons.schedule, size: 20, color: context.colors.pen),
+      Expanded(
+        child: Text(
+          text,
+          style: context.texts.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+        ),
       ),
     ],
   );

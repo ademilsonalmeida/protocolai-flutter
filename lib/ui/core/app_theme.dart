@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'band.dart';
+import 'field_border.dart';
+
 const monospace = 'Atkinson Hyperlegible Mono';
 
-/// Cores do bloco de atendimento em vias: folha branca, via amarela e carimbo
-/// vermelho. São as mesmas do cliente web.
+/// Cores do Protocolaí. Os nomes e os valores são os mesmos dos clientes web e
+/// MAUI.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
@@ -14,7 +17,12 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.line,
     required this.edge,
     required this.pen,
+    required this.penStrong,
     required this.onPen,
+    required this.band,
+    required this.onBand,
+    required this.bubble,
+    required this.mint,
     required this.canary,
     required this.canaryInk,
     required this.stamp,
@@ -25,38 +33,48 @@ class AppColors extends ThemeExtension<AppColors> {
   });
 
   static const light = AppColors(
-    desk: Color(0xFFEEF1F7),
+    desk: Color(0xFFF9FFFC),
     sheet: Color(0xFFFFFFFF),
-    ink: Color(0xFF17203D),
-    muted: Color(0xFF4F5A79),
-    line: Color(0xFFCCD4E6),
-    edge: Color(0xFF7482A6),
-    pen: Color(0xFF1F47B4),
+    ink: Color(0xFF2B3330),
+    muted: Color(0xFF5A6660),
+    line: Color(0xFFCFE5DA),
+    edge: Color(0xFF73897E),
+    pen: Color(0xFF147D4C),
+    penStrong: Color(0xFF005831),
     onPen: Color(0xFFFFFFFF),
-    canary: Color(0xFFFFEFAD),
+    band: Color(0xFF147D4C),
+    onBand: Color(0xFFFFFFFF),
+    bubble: Color(0xFF0F6A40),
+    mint: Color(0xFFEAFAF2),
+    canary: Color(0xFFFFF1C2),
     canaryInk: Color(0xFF5A4200),
-    stamp: Color(0xFFFDE3E0),
+    stamp: Color(0xFFFDEAE7),
     stampInk: Color(0xFFA3211A),
-    stampSolid: Color(0xFFB3261E),
-    leaf: Color(0xFFDBF2E5),
-    leafInk: Color(0xFF125A3E),
+    stampSolid: Color(0xFFC0392B),
+    leaf: Color(0xFFD8F3E4),
+    leafInk: Color(0xFF005831),
   );
 
   static const dark = AppColors(
-    desk: Color(0xFF0F1424),
-    sheet: Color(0xFF182036),
-    ink: Color(0xFFE8ECF8),
-    muted: Color(0xFFA8B2CF),
-    line: Color(0xFF35415F),
-    edge: Color(0xFF7C8CB8),
-    pen: Color(0xFFA3BBFF),
-    onPen: Color(0xFF0F1424),
+    desk: Color(0xFF0B1712),
+    sheet: Color(0xFF13231B),
+    ink: Color(0xFFE6F2EC),
+    muted: Color(0xFFA6BBB0),
+    line: Color(0xFF2B4337),
+    edge: Color(0xFF6F8F80),
+    pen: Color(0xFF5FD39D),
+    penStrong: Color(0xFFA5ECC8),
+    onPen: Color(0xFF06251A),
+    band: Color(0xFF0F3D29),
+    onBand: Color(0xFFFFFFFF),
+    bubble: Color(0xFF17593C),
+    mint: Color(0xFF183126),
     canary: Color(0xFF453A10),
     canaryInk: Color(0xFFFFE28F),
     stamp: Color(0xFF4A1C1A),
     stampInk: Color(0xFFFFACA4),
     stampSolid: Color(0xFFFF9D94),
-    leaf: Color(0xFF143B2B),
+    leaf: Color(0xFF164330),
     leafInk: Color(0xFF8FE3BB),
   );
 
@@ -67,7 +85,12 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color line;
   final Color edge;
   final Color pen;
+  final Color penStrong;
   final Color onPen;
+  final Color band;
+  final Color onBand;
+  final Color bubble;
+  final Color mint;
   final Color canary;
   final Color canaryInk;
   final Color stamp;
@@ -101,8 +124,8 @@ ThemeData buildTheme(Brightness brightness) {
     onPrimary: colors.onPen,
     secondary: colors.pen,
     onSecondary: colors.onPen,
-    secondaryContainer: colors.canary,
-    onSecondaryContainer: colors.canaryInk,
+    secondaryContainer: colors.mint,
+    onSecondaryContainer: colors.penStrong,
     error: colors.stampInk,
     onError: colors.sheet,
     surface: colors.sheet,
@@ -119,7 +142,7 @@ ThemeData buildTheme(Brightness brightness) {
   final base = ThemeData(
     colorScheme: scheme,
     scaffoldBackgroundColor: colors.desk,
-    fontFamily: 'Atkinson Hyperlegible Next',
+    fontFamily: 'Inter',
   );
   final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(6));
   const buttonSize = Size(64, 48);
@@ -133,19 +156,31 @@ ThemeData buildTheme(Brightness brightness) {
     extensions: [colors],
     textTheme: _textTheme(base.textTheme),
     appBarTheme: AppBarTheme(
-      backgroundColor: colors.desk,
-      foregroundColor: colors.ink,
+      backgroundColor: colors.band,
+      foregroundColor: colors.onBand,
       scrolledUnderElevation: 0,
+      systemOverlayStyle: bandOverlayStyle,
     ),
     dividerTheme: DividerThemeData(color: colors.line, space: 1),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: colors.sheet,
-      indicatorColor: colors.canary,
+    navigationBarTheme: _navigationBarTheme(colors, base.textTheme),
+    listTileTheme: ListTileThemeData(iconColor: colors.pen),
+    dialogTheme: DialogThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: colors.sheet,
-      border: const OutlineInputBorder(),
+      prefixIconColor: colors.muted,
+      floatingLabelBehavior: FloatingLabelBehavior.always,
+      border: FieldBorder(borderSide: BorderSide(color: colors.edge)),
+      enabledBorder: FieldBorder(borderSide: BorderSide(color: colors.edge)),
+      focusedBorder: FieldBorder(
+        borderSide: BorderSide(color: colors.pen, width: 2),
+      ),
+      errorBorder: FieldBorder(borderSide: BorderSide(color: colors.stampInk)),
+      focusedErrorBorder: FieldBorder(
+        borderSide: BorderSide(color: colors.stampInk, width: 2),
+      ),
       errorMaxLines: 4,
       helperMaxLines: 4,
       hintMaxLines: 2,
@@ -161,7 +196,7 @@ ThemeData buildTheme(Brightness brightness) {
       style: OutlinedButton.styleFrom(
         minimumSize: buttonSize,
         shape: shape,
-        side: BorderSide(color: colors.edge),
+        side: BorderSide(color: colors.pen),
         textStyle: buttonText,
       ),
     ),
@@ -177,6 +212,29 @@ ThemeData buildTheme(Brightness brightness) {
   );
 }
 
+/// A aba ativa se destaca pela cor e pelo peso, sem indicador preenchido.
+NavigationBarThemeData _navigationBarTheme(AppColors colors, TextTheme texts) {
+  Color colorOf(Set<WidgetState> states) =>
+      states.contains(WidgetState.selected) ? colors.pen : colors.muted;
+  return NavigationBarThemeData(
+    backgroundColor: colors.sheet,
+    indicatorColor: Colors.transparent,
+    iconTheme: WidgetStateProperty.resolveWith(
+      (states) => IconThemeData(color: colorOf(states)),
+    ),
+    labelTextStyle: WidgetStateProperty.resolveWith(
+      (states) => texts.labelMedium?.copyWith(
+        color: colorOf(states),
+        fontWeight: states.contains(WidgetState.selected)
+            ? FontWeight.w700
+            : FontWeight.w500,
+      ),
+    ),
+  );
+}
+
+// O espaçamento padrão do Material foi pensado para a Roboto; a Inter já é mais
+// aberta.
 TextTheme _textTheme(TextTheme base) => base.copyWith(
   displaySmall: base.displaySmall?.copyWith(
     fontWeight: FontWeight.w700,
@@ -188,7 +246,19 @@ TextTheme _textTheme(TextTheme base) => base.copyWith(
     fontWeight: FontWeight.w700,
     fontSize: 18,
   ),
-  bodyLarge: base.bodyLarge?.copyWith(fontSize: 17, height: 1.4),
-  bodyMedium: base.bodyMedium?.copyWith(fontSize: 16, height: 1.4),
-  bodySmall: base.bodySmall?.copyWith(fontSize: 14, height: 1.4),
+  bodyLarge: base.bodyLarge?.copyWith(
+    fontSize: 17,
+    height: 1.4,
+    letterSpacing: 0,
+  ),
+  bodyMedium: base.bodyMedium?.copyWith(
+    fontSize: 16,
+    height: 1.4,
+    letterSpacing: 0,
+  ),
+  bodySmall: base.bodySmall?.copyWith(
+    fontSize: 14,
+    height: 1.4,
+    letterSpacing: 0,
+  ),
 );

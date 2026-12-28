@@ -2,11 +2,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../routing/routes.dart';
+import '../../core/band.dart';
 import '../../core/forms/command_form.dart';
 import '../../core/forms/fields.dart';
 import '../../core/page_body.dart';
 import '../../core/sheet.dart';
 import '../view_models/account_forms_view_model.dart';
+import 'account_header.dart';
 import 'account_validators.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -31,9 +33,13 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Entrar')),
+    appBar: const BandAppBar(title: ''),
     body: PageBody(
       children: [
+        const AccountHeader(
+          title: 'Entrar',
+          description: 'Veja seus prazos e protocolos.',
+        ),
         if (widget.viewModel.hasSessionExpired)
           const Padding(
             padding: EdgeInsets.only(bottom: 20),
@@ -54,6 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
             fields: (context, errorOf) => [
               AppTextField(
                 label: 'E-mail',
+                icon: Icons.mail_outline,
                 controller: _email,
                 validator: validateEmail,
                 serverError: errorOf('email'),
@@ -71,10 +78,9 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 16),
-        TextButton(
+        AccountAlternative(
+          label: 'Ainda não tenho conta',
           onPressed: () => context.pushReplacement(Routes.registration),
-          child: const Text('Ainda não tenho conta'),
         ),
       ],
     ),

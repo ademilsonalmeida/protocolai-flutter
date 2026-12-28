@@ -102,6 +102,10 @@ Decisões registradas:
 - `flutter_local_notifications` está fixado em 22.3.3, porque a série 23 exige o Android SDK 37, que o Gradle deste Flutter não reconhece.
 - O release usa a chave de debug. Publicar em loja exige uma chave própria.
 
+## Design
+
+Linguagem visual inspirada no kit "App Mobile", publicado na Figma Community, com os mesmos nomes e valores de cor dos clientes web e MAUI. O verde do kit foi escurecido onde há texto, para atender ao contraste do WCAG 2.2 AA. O tema escuro foi criado para este projeto.
+
 ## Licença
 
-Código sob a licença [MIT](LICENSE). As fontes Atkinson Hyperlegible Next e Mono seguem a [SIL Open Font License](assets/fonts/OFL-Next.txt).
+Código sob a licença [MIT](LICENSE). As fontes [Inter](assets/fonts/OFL-Inter.txt) e [Atkinson Hyperlegible Mono](assets/fonts/OFL-Mono.txt) seguem a SIL Open Font License.

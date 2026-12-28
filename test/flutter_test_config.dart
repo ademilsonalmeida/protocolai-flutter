@@ -9,7 +9,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   await initializeBrasiliaTime();
   // Com as fontes reais, os testes de estouro medem o texto de verdade.
   for (final (family, file) in const [
-    ('Atkinson Hyperlegible Next', 'AtkinsonHyperlegibleNext'),
+    ('Inter', 'Inter'),
     ('Atkinson Hyperlegible Mono', 'AtkinsonHyperlegibleMono'),
   ]) {
     final font = rootBundle.load('assets/fonts/$file.ttf');

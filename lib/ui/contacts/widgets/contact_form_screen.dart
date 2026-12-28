@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/complaint.dart';
 import '../../../domain/models/drafts.dart';
 import '../../../utils/result.dart';
+import '../../core/band.dart';
 import '../../core/feedback.dart';
 import '../../core/forms/command_form.dart';
 import '../../core/forms/fields.dart';
@@ -20,8 +21,8 @@ class ContactFormScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(viewModel.isNew ? 'Registrar contato' : 'Corrigir contato'),
+    appBar: BandAppBar(
+      title: viewModel.isNew ? 'Registrar contato' : 'Corrigir contato',
     ),
     body: ListenableBuilder(
       listenable: viewModel,
@@ -112,6 +113,7 @@ class _ContactFormState extends State<_ContactForm> {
             // Uma nova leitura refaz os campos que não têm controlador.
             key: ValueKey(('channel', _reading)),
             label: 'Canal',
+            icon: Icons.chat_bubble_outline,
             options: channelLabels,
             initialValue: _channel,
             onChanged: (channel) => _channel = channel,
@@ -126,18 +128,21 @@ class _ContactFormState extends State<_ContactForm> {
           ),
           AppTextField(
             label: 'Número do protocolo (opcional)',
+            icon: Icons.tag,
             controller: _protocol,
             validator: optionalText(60),
             capitalization: TextCapitalization.none,
           ),
           AppTextField(
             label: 'Quem atendeu (opcional)',
+            icon: Icons.person_outline,
             controller: _attendant,
             validator: optionalText(120),
             capitalization: TextCapitalization.words,
           ),
           AppTextField(
             label: 'Anotações (opcional)',
+            icon: Icons.notes,
             hint: 'O que foi dito e prometido.',
             controller: _notes,
             validator: optionalText(4000),

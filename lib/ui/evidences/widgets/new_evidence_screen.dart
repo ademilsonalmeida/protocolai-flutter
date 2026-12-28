@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/band.dart';
 import '../../core/feedback.dart';
 import '../../core/forms/command_form.dart';
 import '../../core/forms/fields.dart';
@@ -40,7 +41,7 @@ class _NewEvidenceScreenState extends State<NewEvidenceScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Anexar prova')),
+    appBar: const BandAppBar(title: 'Anexar prova'),
     body: PageBody(
       children: [
         CommandForm<void>(
@@ -57,6 +58,7 @@ class _NewEvidenceScreenState extends State<NewEvidenceScreen> {
             ),
             AppTextField(
               label: 'Descrição (opcional)',
+              icon: Icons.short_text,
               hint: 'Exemplo: fatura de outubro com a cobrança repetida.',
               controller: _description,
               validator: optionalText(500),

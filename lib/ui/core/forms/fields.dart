@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/brasilia_time.dart';
+import '../app_theme.dart';
 
 /// Texto obrigatório com o mesmo limite da API.
 FormFieldValidator<String> requiredText(int max, String message) =>
@@ -16,6 +17,7 @@ class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
     required this.label,
+    required this.icon,
     required this.controller,
     required this.validator,
     this.hint,
@@ -27,6 +29,7 @@ class AppTextField extends StatelessWidget {
   });
 
   final String label;
+  final IconData icon;
   final TextEditingController controller;
   final FormFieldValidator<String> validator;
   final String? hint;
@@ -50,6 +53,7 @@ class AppTextField extends StatelessWidget {
     decoration: InputDecoration(
       labelText: label,
       helperText: hint,
+      prefixIcon: Icon(icon),
       alignLabelWithHint: isMultiline,
     ),
   );
@@ -92,6 +96,7 @@ class _PasswordFieldState extends State<PasswordField> {
     decoration: InputDecoration(
       labelText: widget.label,
       helperText: widget.hint,
+      prefixIcon: const Icon(Icons.lock_outline),
       suffixIcon: IconButton(
         tooltip: _isVisible ? 'Ocultar senha' : 'Mostrar senha',
         icon: Icon(_isVisible ? Icons.visibility_off : Icons.visibility),
@@ -106,6 +111,7 @@ class ChoiceField<T extends Object> extends StatelessWidget {
   const ChoiceField({
     super.key,
     required this.label,
+    required this.icon,
     required this.options,
     required this.onChanged,
     required this.missingMessage,
@@ -115,6 +121,7 @@ class ChoiceField<T extends Object> extends StatelessWidget {
   });
 
   final String label;
+  final IconData icon;
   final Map<T, String> options;
   final ValueChanged<T?> onChanged;
   final String missingMessage;
@@ -126,17 +133,21 @@ class ChoiceField<T extends Object> extends StatelessWidget {
   Widget build(BuildContext context) => DropdownButtonFormField<T>(
     initialValue: initialValue,
     isExpanded: true,
-    isDense: false,
     // Sem altura fixa, os itens crescem com o tamanho de texto do aparelho.
     itemHeight: null,
     forceErrorText: serverError,
     validator: (value) => value == null ? missingMessage : null,
     onChanged: onChanged,
+    style: context.texts.bodyLarge,
+    // Fechado, o campo tem uma linha só. O leitor de tela lê o texto inteiro.
+    selectedItemBuilder: (_) => [
+      for (final label in options.values)
+        Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+    ],
     decoration: InputDecoration(
       labelText: label,
       helperText: hint,
-      // O item já tem altura de toque; a margem padrão dobraria o campo.
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      prefixIcon: Icon(icon),
     ),
     items: [
       for (final MapEntry(:key, :value) in options.entries)
@@ -240,7 +251,7 @@ class _DateTimeButton extends StatelessWidget {
           labelText: label,
           helperText: hint,
           errorText: errorText,
-          suffixIcon: const Icon(Icons.calendar_today_outlined),
+          prefixIcon: const Icon(Icons.calendar_today_outlined),
         ),
         child: value == null ? null : Text(formatDateTime(value!)),
       ),

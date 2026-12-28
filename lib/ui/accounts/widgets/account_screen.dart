@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/brasilia_time.dart';
 import '../../core/app_theme.dart';
+import '../../core/band.dart';
 import '../../core/confirm.dart';
 import '../../core/feedback.dart';
 import '../../core/form_sheet.dart';
@@ -45,7 +46,7 @@ class AccountScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Conta')),
+    appBar: const BandAppBar(title: 'Conta'),
     body: PageBody(
       onRefresh: viewModel.loadProfile.execute,
       children: [
@@ -62,25 +63,30 @@ class AccountScreen extends StatelessWidget {
             child: const Text('Sair'),
           ),
         ),
-        const SizedBox(height: 40),
-        const SectionTitle('Excluir conta'),
-        const SizedBox(height: 8),
-        Text(
-          'Apaga suas reclamações, contatos, provas e dados de acesso. Não '
-          'pode ser desfeito. Compartilhe os dossiês antes, se precisar deles.',
-          style: TextStyle(color: context.colors.muted),
-        ),
-        const SizedBox(height: 16),
-        OutlinedButton(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: context.colors.stampInk,
-          ),
-          onPressed: () => showFormSheet(
-            context,
-            title: 'Excluir conta',
-            builder: (_) => _DeletionForm(viewModel: viewModel),
-          ),
-          child: const Text('Excluir conta'),
+        const SizedBox(height: 32),
+        Sheet(
+          children: [
+            const SectionTitle('Excluir conta'),
+            const SizedBox(height: 8),
+            Text(
+              'Apaga suas reclamações, contatos, provas e dados de acesso. Não '
+              'pode ser desfeito. Compartilhe os dossiês antes, se precisar deles.',
+              style: TextStyle(color: context.colors.muted),
+            ),
+            const SizedBox(height: 16),
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: context.colors.stampInk,
+                side: BorderSide(color: context.colors.stampInk),
+              ),
+              onPressed: () => showFormSheet(
+                context,
+                title: 'Excluir conta',
+                builder: (_) => _DeletionForm(viewModel: viewModel),
+              ),
+              child: const Text('Excluir conta'),
+            ),
+          ],
         ),
       ],
     ),
@@ -99,11 +105,16 @@ class _Profile extends StatelessWidget {
       if (viewModel.profile case final profile?) {
         return Sheet(
           children: [
-            FactList({
-              'Nome': profile.name,
-              'E-mail': profile.email,
-              'Conta criada em': formatDate(profile.createdAt),
-            }),
+            SheetHeader(
+              leading: InitialTile(profile.name),
+              children: [
+                FactList({
+                  'Nome': profile.name,
+                  'E-mail': profile.email,
+                  'Conta criada em': formatDate(profile.createdAt),
+                }),
+              ],
+            ),
           ],
         );
       }

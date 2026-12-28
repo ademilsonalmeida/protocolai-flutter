@@ -85,8 +85,11 @@ void _logUnhandled(Object error) => logEvent(
 );
 
 void _registerFontLicenses() => LicenseRegistry.addLicense(() async* {
-  for (final font in const ['Next', 'Mono']) {
-    final license = await rootBundle.loadString('assets/fonts/OFL-$font.txt');
-    yield LicenseEntryWithLineBreaks(['Atkinson Hyperlegible $font'], license);
+  for (final (font, file) in const [
+    ('Inter', 'Inter'),
+    ('Atkinson Hyperlegible Mono', 'Mono'),
+  ]) {
+    final license = await rootBundle.loadString('assets/fonts/OFL-$file.txt');
+    yield LicenseEntryWithLineBreaks([font], license);
   }
 });

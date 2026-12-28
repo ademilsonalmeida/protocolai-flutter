@@ -2,10 +2,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../routing/routes.dart';
+import '../../core/band.dart';
 import '../../core/forms/command_form.dart';
 import '../../core/forms/fields.dart';
 import '../../core/page_body.dart';
 import '../view_models/account_forms_view_model.dart';
+import 'account_header.dart';
 import 'account_validators.dart';
 
 class RegistrationScreen extends StatefulWidget {
@@ -32,9 +34,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Criar conta')),
+    appBar: const BandAppBar(title: ''),
     body: PageBody(
       children: [
+        const AccountHeader(
+          title: 'Criar conta',
+          description:
+              'Guarde protocolos e acompanhe os prazos das suas reclamações.',
+        ),
         AutofillGroup(
           child: CommandForm<void>(
             command: widget.viewModel.register,
@@ -51,6 +58,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             fields: (context, errorOf) => [
               AppTextField(
                 label: 'Nome',
+                icon: Icons.person_outline,
                 hint: 'Aparece no dossiê em PDF.',
                 controller: _name,
                 validator: requiredText(120, 'Informe seu nome.'),
@@ -61,6 +69,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ),
               AppTextField(
                 label: 'E-mail',
+                icon: Icons.mail_outline,
                 controller: _email,
                 validator: validateEmail,
                 serverError: errorOf('email'),
@@ -79,10 +88,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 16),
-        TextButton(
+        AccountAlternative(
+          label: 'Já tenho conta',
           onPressed: () => context.pushReplacement(Routes.login),
-          child: const Text('Já tenho conta'),
         ),
       ],
     ),

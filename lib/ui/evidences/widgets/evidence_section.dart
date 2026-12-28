@@ -12,6 +12,7 @@ import '../../../utils/command.dart';
 import '../../complaints/view_models/complaint_view_model.dart';
 import '../../core/app_theme.dart';
 import '../../core/confirm.dart';
+import '../../core/empty_state.dart';
 import '../../core/feedback.dart';
 import '../../core/labels.dart';
 import '../../core/page_body.dart';
@@ -35,9 +36,9 @@ class EvidenceSection extends StatelessWidget {
       const SectionTitle('Provas'),
       const SizedBox(height: 12),
       if (complaint.evidences.isEmpty)
-        Text(
-          'Anexe prints, faturas, gravações ou documentos.',
-          style: TextStyle(color: context.colors.muted),
+        const EmptyState(
+          icon: Icons.attach_file,
+          message: 'Anexe prints, faturas, gravações ou documentos.',
         ),
       for (final evidence in complaint.evidences)
         _EvidenceCard(
@@ -95,19 +96,26 @@ class _EvidenceCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Sheet(
         children: [
-          Text(evidence.fileName, style: context.texts.titleMedium),
-          if (evidence.description case final description?) Text(description),
-          const SizedBox(height: 6),
-          Text(
-            '${formatSize(evidence.sizeInBytes)}, anexada em '
-            '${formatDateTime(evidence.uploadedAt)}',
-            style: small,
+          SheetHeader(
+            leading: const IconTile(Icons.attach_file),
+            children: [
+              Text(evidence.fileName, style: context.texts.titleMedium),
+              if (evidence.description case final description?)
+                Text(description),
+              const SizedBox(height: 6),
+              Text(
+                '${formatSize(evidence.sizeInBytes)}, anexada em '
+                '${formatDateTime(evidence.uploadedAt)}',
+                style: small,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'SHA-256 ${evidence.sha256}',
+                style: small?.copyWith(fontFamily: monospace, fontSize: 12),
+              ),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            'SHA-256 ${evidence.sha256}',
-            style: small?.copyWith(fontFamily: monospace, fontSize: 12),
-          ),
+          const SheetDivider(),
           Wrap(
             spacing: 8,
             children: [
@@ -140,13 +148,19 @@ class _Dossier extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Sheet(
     children: [
-      const SectionTitle('Dossiê'),
-      const SizedBox(height: 6),
-      Text(
-        'PDF com a linha do tempo, os prazos e a lista de provas. Não é '
-        'petição nem orientação jurídica.',
-        style: TextStyle(color: context.colors.muted),
+      SheetHeader(
+        leading: const IconTile(Icons.picture_as_pdf_outlined),
+        children: [
+          const SectionTitle('Dossiê'),
+          const SizedBox(height: 6),
+          Text(
+            'PDF com a linha do tempo, os prazos e a lista de provas. Não é '
+            'petição nem orientação jurídica.',
+            style: TextStyle(color: context.colors.muted),
+          ),
+        ],
       ),
+      const SheetDivider(),
       Align(
         alignment: Alignment.centerLeft,
         child: _ShareButton(

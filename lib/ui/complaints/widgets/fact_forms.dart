@@ -88,6 +88,7 @@ class _AnswerFormState extends State<AnswerForm> {
       ),
       AppTextField(
         label: 'O que a empresa respondeu',
+        icon: Icons.notes,
         controller: _summary,
         validator: requiredText(4000, 'Conte o que a empresa respondeu.'),
         serverError: errorOf('summary'),

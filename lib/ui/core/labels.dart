@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/brasilia_time.dart';
 import '../../domain/models/complaint.dart';
@@ -80,3 +81,18 @@ String formatSize(int bytes) {
       ? '${NumberFormat('#,##0.#', 'pt_BR').format(bytes / megabyte)} MB'
       : '${(bytes / 1024).ceil()} KB';
 }
+
+IconData deadlineIcon(DeadlineKind kind) => switch (kind) {
+  DeadlineKind.providerResponse => Icons.mark_chat_read_outlined,
+  DeadlineKind.chargeSuspension => Icons.pause_circle_outline,
+  DeadlineKind.historyDelivery => Icons.history,
+  DeadlineKind.recordingRetention => Icons.mic_none,
+};
+
+IconData channelIcon(ContactChannel channel) => switch (channel) {
+  ContactChannel.phone => Icons.call_outlined,
+  ContactChannel.chat => Icons.chat_bubble_outline,
+  ContactChannel.messaging => Icons.sms_outlined,
+  ContactChannel.email => Icons.mail_outline,
+  ContactChannel.inPerson => Icons.storefront,
+};

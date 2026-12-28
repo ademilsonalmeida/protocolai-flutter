@@ -26,7 +26,7 @@ class PageBody extends StatelessWidget {
         builder: (context, constraints) {
           final spare = constraints.maxWidth - _maxWidth;
           final side = spare > 32 ? spare / 2 : 16.0;
-          return _buildScrollable(EdgeInsets.fromLTRB(side, 8, side, 32));
+          return _buildScrollable(EdgeInsets.fromLTRB(side, 16, side, 32));
         },
       ),
     );

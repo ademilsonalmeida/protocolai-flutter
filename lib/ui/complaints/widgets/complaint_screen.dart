@@ -7,11 +7,13 @@ import '../../../domain/models/local_records.dart';
 import '../../../routing/routes.dart';
 import '../../contacts/widgets/contact_section.dart';
 import '../../core/app_theme.dart';
+import '../../core/band.dart';
 import '../../core/confirm.dart';
 import '../../core/deadline_card.dart';
 import '../../core/feedback.dart';
 import '../../core/labels.dart';
 import '../../core/page_body.dart';
+import '../../core/sheet.dart';
 import '../../evidences/widgets/evidence_section.dart';
 import '../view_models/complaint_view_model.dart';
 import 'complaint_actions.dart';
@@ -28,11 +30,14 @@ class ComplaintScreen extends StatelessWidget {
     builder: (context, _) {
       final details = viewModel.details;
       return Scaffold(
-        appBar: AppBar(
-          title: const Text('Reclamação'),
+        appBar: BandAppBar(
+          title: 'Reclamação',
           actions: [
             if (details?.sent case final sent? when !sent.isResolved)
               TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: context.colors.onBand,
+                ),
                 onPressed: () => context.push(Routes.editComplaint(sent.id)),
                 child: const Text('Editar'),
               ),
@@ -59,12 +64,12 @@ class ComplaintScreen extends StatelessWidget {
   );
 
   List<Widget> _sent(Complaint complaint, ComplaintDetails details) => [
-    _Heading(
-      subject: complaint.subject,
+    _Subject(complaint.subject),
+    _Summary(
       tag: ComplaintStatusTag(complaint.status),
       description: complaint.description,
+      facts: _factsOf(complaint),
     ),
-    FactList(_factsOf(complaint)),
     const SizedBox(height: 28),
     _DeadlineSection(complaint: complaint, now: viewModel.now()),
     const SizedBox(height: 28),
@@ -80,11 +85,7 @@ class ComplaintScreen extends StatelessWidget {
     PendingComplaint pending,
     ComplaintDetails details,
   ) => [
-    _Heading(
-      subject: pending.draft.subject,
-      tag: PendingTag(rejection: pending.rejection),
-      description: pending.draft.description,
-    ),
+    _Subject(pending.draft.subject),
     if (pending.rejection case final rejection?)
       RejectionPanel(
         rejection: rejection,
@@ -94,12 +95,16 @@ class ComplaintScreen extends StatelessWidget {
     else
       const Text('Os prazos aparecem depois do envio.'),
     const SizedBox(height: 20),
-    FactList({
-      'Empresa': pending.draft.companyName,
-      'Setor': sectorLabels[pending.draft.sector],
-      'Tipo': categoryLabels[pending.draft.category],
-      'Reclamação feita em': formatDateTime(pending.draft.registeredAt),
-    }),
+    _Summary(
+      tag: PendingTag(rejection: pending.rejection),
+      description: pending.draft.description,
+      facts: {
+        'Empresa': pending.draft.companyName,
+        'Setor': sectorLabels[pending.draft.sector],
+        'Tipo': categoryLabels[pending.draft.category],
+        'Reclamação feita em': formatDateTime(pending.draft.registeredAt),
+      },
+    ),
     const SizedBox(height: 28),
     ContactSection(viewModel: viewModel, details: details),
   ];
@@ -141,33 +146,46 @@ class ComplaintScreen extends StatelessWidget {
   }
 }
 
-class _Heading extends StatelessWidget {
-  const _Heading({
-    required this.subject,
-    required this.tag,
-    required this.description,
-  });
+class _Subject extends StatelessWidget {
+  const _Subject(this.subject);
 
   final String subject;
-  final Widget tag;
-  final String description;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 20),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(subject, style: context.texts.headlineSmall),
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Semantics(
+      header: true,
+      child: Text(
+        subject,
+        style: context.texts.headlineSmall?.copyWith(
+          color: context.colors.penStrong,
         ),
-        const SizedBox(height: 10),
-        tag,
-        const SizedBox(height: 14),
-        Text(description),
-      ],
+      ),
     ),
+  );
+}
+
+class _Summary extends StatelessWidget {
+  const _Summary({
+    required this.tag,
+    required this.description,
+    required this.facts,
+  });
+
+  final Widget tag;
+  final String description;
+  final Map<String, String?> facts;
+
+  @override
+  Widget build(BuildContext context) => Sheet(
+    children: [
+      Align(alignment: Alignment.centerLeft, child: tag),
+      const SizedBox(height: 12),
+      Text(description),
+      const SheetDivider(),
+      FactList(facts),
+    ],
   );
 }
 

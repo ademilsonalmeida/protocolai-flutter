@@ -10,6 +10,7 @@ import '../../complaints/widgets/complaint_tags.dart';
 import '../../complaints/widgets/fact_forms.dart';
 import '../../core/app_theme.dart';
 import '../../core/confirm.dart';
+import '../../core/empty_state.dart';
 import '../../core/feedback.dart';
 import '../../core/form_sheet.dart';
 import '../../core/labels.dart';
@@ -37,9 +38,9 @@ class ContactSection extends StatelessWidget {
         const SectionTitle('Contatos'),
         const SizedBox(height: 12),
         if (sent.isEmpty && details.contacts.isEmpty)
-          Text(
-            'Registre cada ligação, chat ou mensagem com o protocolo.',
-            style: TextStyle(color: context.colors.muted),
+          const EmptyState(
+            icon: Icons.forum_outlined,
+            message: 'Registre cada ligação, chat ou mensagem com o protocolo.',
           ),
         for (final contact in sent)
           _ContactSlip(
@@ -99,18 +100,25 @@ class _ContactSlip extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Sheet(
         children: [
-          Text(
-            protocolNumber ?? 'Sem protocolo',
-            style: context.texts.titleLarge?.copyWith(fontFamily: monospace),
+          SheetHeader(
+            leading: IconTile(channelIcon(channel)),
+            children: [
+              Text(
+                protocolNumber ?? 'Sem protocolo',
+                style: context.texts.titleLarge?.copyWith(
+                  fontFamily: monospace,
+                ),
+              ),
+              Text(
+                '${channelLabels[channel]}, ${formatDateTime(occurredAt)}'
+                '$attendant',
+              ),
+              if (notes case final notes?) ...[
+                const SizedBox(height: 8),
+                Text(notes, style: TextStyle(color: context.colors.muted)),
+              ],
+            ],
           ),
-          Text(
-            '${channelLabels[channel]}, ${formatDateTime(occurredAt)}'
-            '$attendant',
-          ),
-          if (notes case final notes?) ...[
-            const SizedBox(height: 8),
-            Text(notes, style: TextStyle(color: context.colors.muted)),
-          ],
           if (protocolNumber case final protocol?)
             Align(
               alignment: Alignment.centerLeft,
@@ -167,9 +175,7 @@ class _SentFooter extends StatelessWidget {
             child: Text('Gravação pedida em ${formatDateTime(requestedAt)}'),
           ),
         if (isEditable) ...[
-          const SizedBox(height: 12),
-          const Perforation(),
-          const SizedBox(height: 4),
+          const SheetDivider(),
           Wrap(
             spacing: 8,
             children: [

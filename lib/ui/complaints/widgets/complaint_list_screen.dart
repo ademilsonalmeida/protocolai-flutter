@@ -6,7 +6,9 @@ import '../../../domain/models/complaint.dart';
 import '../../../domain/models/local_records.dart';
 import '../../../routing/routes.dart';
 import '../../core/app_theme.dart';
+import '../../core/band.dart';
 import '../../core/choice_bar.dart';
+import '../../core/empty_state.dart';
 import '../../core/feedback.dart';
 import '../../core/labels.dart';
 import '../../core/page_body.dart';
@@ -28,7 +30,7 @@ class ComplaintListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Reclamações')),
+    appBar: const BandAppBar(title: 'Reclamações'),
     body: ListenableBuilder(
       listenable: Listenable.merge([viewModel, viewModel.refresh]),
       builder: (context, _) => PageBody.lazy(
@@ -50,11 +52,11 @@ class ComplaintListScreen extends StatelessWidget {
           ...switch (viewModel.list) {
             null => const [LoadingView()],
             ComplaintList(isEmpty: true) => [
-              Text(
-                viewModel.filter == null
+              EmptyState(
+                icon: Icons.receipt_long_outlined,
+                message: viewModel.filter == null
                     ? 'Você ainda não registrou reclamações.'
                     : 'Nenhuma reclamação nesta situação.',
-                style: TextStyle(color: context.colors.muted),
               ),
             ],
             final list => _items(list),
@@ -115,11 +117,16 @@ class _ComplaintTile extends StatelessWidget {
     child: Sheet(
       onTap: () => context.push(Routes.complaint(id)),
       children: [
-        Text(companyName, style: context.texts.titleMedium),
-        Text(subject),
-        const SizedBox(height: 8),
-        Align(alignment: Alignment.centerLeft, child: tag),
-        const SizedBox(height: 8),
+        SheetHeader(
+          leading: InitialTile(companyName),
+          children: [
+            Text(companyName, style: context.texts.titleMedium),
+            Text(subject),
+            const SizedBox(height: 8),
+            tag,
+          ],
+        ),
+        const SheetDivider(),
         Text(
           note,
           style: context.texts.bodySmall?.copyWith(color: context.colors.muted),

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/complaint.dart';
 import '../../../domain/models/drafts.dart';
 import '../../../routing/routes.dart';
+import '../../core/band.dart';
 import '../../core/feedback.dart';
 import '../../core/forms/command_form.dart';
 import '../../core/forms/fields.dart';
@@ -18,8 +19,8 @@ class ComplaintFormScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(viewModel.isNew ? 'Registrar reclamação' : 'Editar'),
+    appBar: BandAppBar(
+      title: viewModel.isNew ? 'Registrar reclamação' : 'Editar',
     ),
     body: ListenableBuilder(
       listenable: viewModel,
@@ -92,6 +93,7 @@ class _ComplaintFormState extends State<_ComplaintForm> {
     fields: (context, errorOf) => [
       AppTextField(
         label: 'Empresa',
+        icon: Icons.apartment,
         controller: _companyName,
         validator: requiredText(160, 'Informe a empresa.'),
         serverError: errorOf('companyName'),
@@ -99,6 +101,7 @@ class _ComplaintFormState extends State<_ComplaintForm> {
       ),
       ChoiceField(
         label: 'Setor',
+        icon: Icons.account_balance_outlined,
         hint: 'Define se o decreto do SAC se aplica.',
         options: sectorLabels,
         initialValue: _sector,
@@ -108,6 +111,7 @@ class _ComplaintFormState extends State<_ComplaintForm> {
       ),
       ChoiceField(
         label: 'Tipo de reclamação',
+        icon: Icons.sell_outlined,
         options: categoryLabels,
         initialValue: _category,
         onChanged: (category) => _category = category,
@@ -116,6 +120,7 @@ class _ComplaintFormState extends State<_ComplaintForm> {
       ),
       AppTextField(
         label: 'Resumo',
+        icon: Icons.short_text,
         hint: 'Exemplo: cobrança em dobro na fatura de outubro.',
         controller: _subject,
         validator: requiredText(160, 'Resuma o problema.'),
@@ -123,6 +128,7 @@ class _ComplaintFormState extends State<_ComplaintForm> {
       ),
       AppTextField(
         label: 'O que aconteceu',
+        icon: Icons.notes,
         controller: _description,
         validator: requiredText(8000, 'Conte o que aconteceu.'),
         serverError: errorOf('description'),

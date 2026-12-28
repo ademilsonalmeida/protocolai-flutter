@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/complaint.dart';
 import '../../../routing/routes.dart';
-import '../../core/app_theme.dart';
+import '../../core/band.dart';
 import '../../core/choice_bar.dart';
 import '../../core/deadline_card.dart';
+import '../../core/empty_state.dart';
 import '../../core/feedback.dart';
 import '../../core/page_body.dart';
 import '../../reminders/view_models/reminders_view_model.dart';
@@ -24,7 +25,7 @@ class AgendaScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Prazos')),
+    appBar: const BandAppBar(title: 'Prazos'),
     body: ListenableBuilder(
       listenable: Listenable.merge([viewModel, viewModel.refresh]),
       builder: (context, _) => PageBody.lazy(
@@ -84,19 +85,14 @@ class _EmptyAgenda extends StatelessWidget {
   final int days;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Text(
+  Widget build(BuildContext context) => EmptyState(
+    icon: Icons.event_available_outlined,
+    message:
         'Nenhum prazo vencido ou a vencer em $days dias. Eles aparecem aqui '
         'quando você registra uma reclamação coberta pelo decreto do SAC.',
-        style: TextStyle(color: context.colors.muted),
-      ),
-      const SizedBox(height: 20),
-      FilledButton(
-        onPressed: () => context.push(Routes.newComplaint),
-        child: const Text('Registrar reclamação'),
-      ),
-    ],
+    action: FilledButton(
+      onPressed: () => context.push(Routes.newComplaint),
+      child: const Text('Registrar reclamação'),
+    ),
   );
 }

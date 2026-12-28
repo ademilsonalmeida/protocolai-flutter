@@ -91,7 +91,7 @@ class ComplaintActions extends StatelessWidget {
             const SectionTitle('O que aconteceu depois?'),
             const SizedBox(height: 12),
             Sheet(
-              padding: const EdgeInsets.symmetric(vertical: 8),
+              padding: const EdgeInsets.symmetric(vertical: 4),
               children: _facts(context, isBusy: isBusy),
             ),
           ],
@@ -109,19 +109,22 @@ class ComplaintActions extends StatelessWidget {
   );
 
   List<Widget> _facts(BuildContext context, {required bool isBusy}) {
-    Widget fact(String title, VoidCallback onTap) => ListTile(
+    Widget fact(IconData icon, String title, VoidCallback onTap) => ListTile(
+      leading: Icon(icon),
       title: Text(title),
       trailing: const Icon(Icons.chevron_right),
       enabled: !isBusy,
       onTap: onTap,
     );
     Widget dated(
+      IconData icon,
       String title, {
       required String dateLabel,
       required String success,
       required ComplaintFact Function(DateTime at) factAt,
       String? note,
     }) => fact(
+      icon,
       title,
       () => showFormSheet(
         context,
@@ -141,6 +144,7 @@ class ComplaintActions extends StatelessWidget {
         complaint.historyReceivedAt == null;
     return [
       fact(
+        Icons.mark_chat_read_outlined,
         'A empresa respondeu',
         () => showFormSheet(
           context,
@@ -150,12 +154,14 @@ class ComplaintActions extends StatelessWidget {
       ),
       if (complaint.category.disputesCharge)
         dated(
+          Icons.pause_circle_outline,
           'A cobrança foi suspensa',
           dateLabel: 'Data da suspensão',
           success: 'Suspensão registrada.',
           factAt: ChargeSuspended.new,
         ),
       dated(
+        Icons.history,
         'Pedi o histórico do atendimento',
         dateLabel: 'Data do pedido',
         success: 'Pedido registrado.',
@@ -166,12 +172,17 @@ class ComplaintActions extends StatelessWidget {
       ),
       if (hasOpenRequest)
         dated(
+          Icons.inventory_2_outlined,
           'Recebi o histórico',
           dateLabel: 'Data do recebimento',
           success: 'Recebimento registrado.',
           factAt: HistoryReceived.new,
         ),
-      fact('O problema foi resolvido', () => _resolve(context)),
+      fact(
+        Icons.check_circle_outline,
+        'O problema foi resolvido',
+        () => _resolve(context),
+      ),
     ];
   }
 }
